@@ -1,7 +1,3 @@
-//
-// Created by emre3 on 07/12/2026.
-//
-
 #ifndef VECTOR_H
 #define VECTOR_H
 
@@ -37,9 +33,15 @@ public:
     void swap(); // iki vektörün içeriğini değiştirir
 
 private:
+    void init();
+
+private:
     T* m_data;
     uint64_t m_capacity;
     uint64_t m_size;
+    uint64_t growth_factor;
 };
+
+#include "vector.tpp"
 
 #endif
