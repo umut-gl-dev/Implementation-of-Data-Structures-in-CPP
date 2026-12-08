@@ -95,7 +95,7 @@ T& vector<T>::operator[](uint64_t index)
 {
     if (index >= m_size)
     {
-        throw std::out_of_range("vector::at: index out of range");
+        throw std::out_of_range("vector::operator[]: index out of range");
     }
     return m_data[index];
 }
