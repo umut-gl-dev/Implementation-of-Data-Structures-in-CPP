@@ -1,6 +1,7 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
+#include <vector>
 
 template <typename T>
 vector<T>::vector()
@@ -11,7 +12,7 @@ vector<T>::vector()
 template <typename T>
 vector<T>::~vector()
 {
-
+    delete [] m_data;
 }
 
 template <typename T>
@@ -34,15 +35,24 @@ T& vector<T>::at(uint64_t index)
 }
 
 template <typename T>
-void vector<T>::push_back(T x)
-{
+void vector<T>::ensure_capacity(){
     if (m_size >= m_capacity)
     {
         m_capacity += growth_factor;
         T* temp_data = m_data;
         m_data = new T[m_capacity];
+        for (uint64_t i = 0; i < m_size; i++)
+        {
+            m_data[i] = temp_data[i];
+        }
         delete [] temp_data;
     }
+}
+
+template <typename T>
+void vector<T>::push_back(T x)
+{
+    ensure_capacity();
     m_data[m_size] = x;
     m_size++;
 }
@@ -51,4 +61,41 @@ template <typename T>
 uint64_t vector<T>::size()
 {
     return m_size;
+}
+
+template <typename T>
+bool vector<T>::empty()
+{
+    return m_size == 0;
+}
+
+template <typename T>
+void vector<T>::insert(uint64_t position, T value)
+{
+    // INDEKS KONTROLÜ YAP
+    // KAPASİTEYİ DOĞRULA
+    // KAYDIRMA YAP
+    // DEĞERİ EKLE
+    // BOYUTU ARTTIR
+    if (position > m_size) // maksimum değer size olabilir
+    {
+        std::__throw_out_of_range("vector::insert: index out of range");
+    }
+    ensure_capacity();
+    for (uint64_t i = m_size; i > position; i--)
+    {
+        m_data[i] = m_data[i - 1];
+    }
+    m_data[position] = value;
+    m_size++;
+}
+
+template <typename T>
+T& vector<T>::operator[](uint64_t index)
+{
+    if (index >= m_size)
+    {
+        throw std::out_of_range("vector::at: index out of range");
+    }
+    return m_data[index];
 }

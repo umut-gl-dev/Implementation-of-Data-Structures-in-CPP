@@ -32,8 +32,11 @@ public:
 
     void swap(); // iki vektörün içeriğini değiştirir
 
+    T& operator[](uint64_t index);
+
 private:
     void init();
+    void ensure_capacity();
 
 private:
     T* m_data;
