@@ -132,3 +132,19 @@ void vector<T>::pop_back()
 
     m_size--;
 }
+
+template <typename T>
+void vector<T>::reserve(uint64_t new_capacity)
+{
+    if (new_capacity > m_capacity)
+    {
+        T* temp_data = m_data;
+        m_data = new T[new_capacity];
+        for (uint64_t i = 0; i < m_size; i++)
+        {
+            m_data[i] = temp_data[i];
+        }
+        delete [] temp_data;
+        m_capacity = new_capacity;
+    }
+}
