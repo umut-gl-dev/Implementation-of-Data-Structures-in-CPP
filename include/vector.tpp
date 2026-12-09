@@ -99,3 +99,21 @@ T& vector<T>::operator[](uint64_t index)
     }
     return m_data[index];
 }
+
+template <typename T>
+T* vector<T>::data()
+{
+    return m_data;
+}
+
+template <typename T>
+T& vector<T>::front()
+{
+    return m_data[0];
+}
+
+template <typename T>
+T& vector<T>::back()
+{
+    return m_data[m_size - 1];
+}
