@@ -117,3 +117,18 @@ T& vector<T>::back()
 {
     return m_data[m_size - 1];
 }
+
+template <typename T>
+void vector<T>::clear()
+{
+    m_size = 0;
+}
+
+template <typename T>
+void vector<T>::pop_back()
+{
+    if (m_size == 0)
+        return;
+
+    m_size--;
+}
