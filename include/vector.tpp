@@ -174,5 +174,18 @@ void vector<T>::reserve(uint64_t new_capacity)
 template<typename T>
 void vector<T>::resize(uint64_t new_size)
 {
-
+    int64_t delta = static_cast<int64_t>(new_size) - static_cast<int64_t>(m_size);
+    if (delta == 0)
+        return;
+    else if (delta < 0)
+    {
+        // küçülmeye gidiyor
+        m_size = new_size;
+    }
+    else
+    {
+        // büyümeye gidiyor
+        ensure_capacity(delta);
+        m_size = new_size;
+    }
 }
