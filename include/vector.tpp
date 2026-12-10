@@ -134,6 +134,23 @@ void vector<T>::pop_back()
 }
 
 template <typename T>
+void vector<T>::erase(uint64_t index)
+{
+    // index kontrolü yapılır
+    // silinecek indeksin sağındaki değerler sola kaydırılır
+    // size 1 düşürülür
+    if (index >= m_size)
+    {
+        std::__throw_out_of_range("vector::erase: index out of range");
+    }
+    for (uint64_t i = index; i < m_size - 1; i++)
+    {
+        m_data[i] = m_data[i + 1];
+    }
+    m_size--;
+}
+
+template <typename T>
 void vector<T>::reserve(uint64_t new_capacity)
 {
     if (new_capacity > m_capacity)
@@ -147,4 +164,10 @@ void vector<T>::reserve(uint64_t new_capacity)
         delete [] temp_data;
         m_capacity = new_capacity;
     }
+}
+
+template<typename T>
+void vector<T>::resize(uint64_t new_size)
+{
+
 }
