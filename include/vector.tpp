@@ -34,11 +34,16 @@ T& vector<T>::at(uint64_t index)
     return m_data[index];
 }
 
+// eklenecek eleman sayısının 1 olduğu varsayılıyor
+// 1 den fazla eleman eklenecekse yetersiz kalıyor
 template <typename T>
-void vector<T>::ensure_capacity(){
-    if (m_size >= m_capacity)
+void vector<T>::ensure_capacity(uint64_t elementCount){
+    if (m_size + elementCount > m_capacity)
     {
-        m_capacity += growth_factor;
+        // kapasite yetersiz
+        int64_t delta = static_cast<int64_t>(m_size + elementCount) - static_cast<int64_t>(m_capacity);
+        int64_t retry = (delta / growth_factor) + 1;
+        m_capacity += growth_factor * retry;
         T* temp_data = m_data;
         m_data = new T[m_capacity];
         for (uint64_t i = 0; i < m_size; i++)

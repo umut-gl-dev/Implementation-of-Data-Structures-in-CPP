@@ -36,7 +36,7 @@ public:
 
 private:
     void init();
-    void ensure_capacity();
+    void ensure_capacity(uint64_t elementCount = 1);
 
 private:
     T* m_data;
