@@ -189,3 +189,15 @@ void vector<T>::resize(uint64_t new_size)
         m_size = new_size;
     }
 }
+
+template <typename T>
+T* vector<T>::begin()
+{
+    return m_data;
+}
+
+template <typename T>
+T* vector<T>::end()
+{
+    return m_data + m_size;
+}

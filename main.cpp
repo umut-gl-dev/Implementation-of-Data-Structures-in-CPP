@@ -12,8 +12,8 @@ int main()
     v.push_back(5);
     v.insert(3, 8);
 
-    for (int i = 0; i < v.size(); i++)
+    for (auto& number : v)
     {
-        std::cout << v[i] << std::endl;
+        std::cout << number << std::endl;
     }
 }

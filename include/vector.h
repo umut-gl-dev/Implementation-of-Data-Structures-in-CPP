@@ -14,8 +14,8 @@ public:
     ~vector();
     void push_back(T x); // sona eleman ekler
     void insert(uint64_t position, T value); // belirtilen konuma eleman ekler
-    void begin(); // ilk elemana iterator döndürür
-    void end(); // son elemandan sonraki konuma iterator döndürür
+    T* begin(); // ilk elemana iterator döndürür
+    T* end(); // son elemandan sonraki konuma iterator döndürür
     T& at(uint64_t index); // index'teki elemana erişir
     uint64_t size(); // eleman sayısını döndürür
     void erase(uint64_t index); // belirtilen konumdaki elemanı siler
