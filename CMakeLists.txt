@@ -8,4 +8,5 @@ include_directories(${PROJECT_SOURCE_DIR})
 add_executable(Implementation_of_Data_Structures_in_CPP
         main.cpp
         include/vector.tpp
-        include/vector.h)
+        include/vector.h
+        include/list.h)

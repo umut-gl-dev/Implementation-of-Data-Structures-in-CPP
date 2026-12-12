@@ -1,7 +1,6 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
-#include <vector>
 
 template <typename T>
 vector<T>::vector()
