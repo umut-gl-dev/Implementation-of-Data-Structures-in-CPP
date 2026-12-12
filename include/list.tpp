@@ -1,25 +1,25 @@
 
 
-template <typename T>
-list<T>::list()
+template <typename Tp>
+list<Tp>::list()
 {
     init();
 }
 
-template <typename T>
-list<T>::~list()
+template <typename Tp>
+list<Tp>::~list()
 {
 
 }
 
-template <typename T>
-void list<T>::push_back(T value)
+template <typename Tp>
+void list<Tp>::push_back(Tp value)
 {
 
 }
 
-template <typename T>
-void list<T>::init()
+template <typename Tp>
+void list<Tp>::init()
 {
 
 }
